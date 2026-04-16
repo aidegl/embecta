@@ -1,0 +1,96 @@
+<!--pages/chat/chat.wxml-->
+<!--AI聊天页面：核心功能-->
+
+<view class="chat-container">
+  <!-- 消息列表 -->
+  <scroll-view class="message-list" scroll-y scroll-into-view="{{scrollToView}}">
+    <view wx:for="{{messages}}" wx:key="id" id="msg{{item.id}}">
+      <!-- AI消息 -->
+      <view class="message-ai" wx:if="{{item.type === 'ai'}}">
+        <view class="ai-avatar">
+          <image src="/images/ai-avatar.png" mode="aspectFill" />
+        </view>
+        <view class="ai-content">
+          <view class="ai-bubble">{{item.content}}</view>
+          <text class="msg-time">{{item.time}}</text>
+        </view>
+      </view>
+
+      <!-- 用户消息 -->
+      <view class="message-user" wx:if="{{item.type === 'user'}}">
+        <view class="user-content">
+          <view class="user-bubble">{{item.content}}</view>
+          <text class="msg-time">{{item.time}}</text>
+        </view>
+        <view class="user-avatar">
+          <image src="{{userInfo.avatar || '/images/default-avatar.png'}}" mode="aspectFill" />
+        </view>
+      </view>
+    </view>
+
+    <!-- AI正在输入 -->
+    <view class="message-ai" wx:if="{{isAITyping}}">
+      <view class="ai-avatar">
+        <image src="/images/ai-avatar.png" mode="aspectFill" />
+      </view>
+      <view class="ai-content">
+        <view class="ai-bubble typing">
+          <view class="typing-dot"></view>
+          <view class="typing-dot"></view>
+          <view class="typing-dot"></view>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- 功能快捷入口 -->
+  <view class="quick-actions">
+    <view class="action-item" bindtap="quickAction" data-action="record">
+      <image src="/images/voice-action.png" class="action-icon" />
+      <text class="action-text">语音记录</text>
+    </view>
+    <view class="action-item" bindtap="quickAction" data-action="script">
+      <image src="/images/script-action.png" class="action-icon" />
+      <text class="action-text">推荐话术</text>
+    </view>
+    <view class="action-item" bindtap="quickAction" data-action="review">
+      <image src="/images/review-action.png" class="action-icon" />
+      <text class="action-text">复盘分析</text>
+    </view>
+    <view class="action-item" bindtap="quickAction" data-action="task">
+      <image src="/images/task-action.png" class="action-icon" />
+      <text class="action-text">创建任务</text>
+    </view>
+  </view>
+
+  <!-- 输入区域 -->
+  <view class="input-area">
+    <!-- 语音模式 -->
+    <view class="voice-mode" wx:if="{{inputMode === 'voice'}}">
+      <view class="voice-btn {{isRecording ? 'recording' : ''}}" bindtouchstart="startRecord" bindtouchend="endRecord">
+        <image src="/images/voice-icon.png" class="voice-icon" />
+        <text class="voice-tip">{{isRecording ? '松开结束' : '按住说话'}}</text>
+      </view>
+      <view class="mode-switch" bindtap="switchToText">
+        <image src="/images/keyboard-icon.png" class="switch-icon" />
+      </view>
+    </view>
+
+    <!-- 文字模式 -->
+    <view class="text-mode" wx:if="{{inputMode === 'text'}}">
+      <input
+        class="text-input"
+        placeholder="输入消息..."
+        value="{{inputText}}"
+        bindinput="onInput"
+        bindconfirm="sendText"
+      />
+      <view class="send-btn" bindtap="sendText">
+        <text class="send-text">发送</text>
+      </view>
+      <view class="mode-switch" bindtap="switchToVoice">
+        <image src="/images/voice-icon.png" class="switch-icon" />
+      </view>
+    </view>
+  </view>
+</view>

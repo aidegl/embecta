@@ -1,0 +1,233 @@
+/* pages/index/index.wxss */
+
+.container {
+  padding: 24rpx;
+  background: #f5f5f5;
+  min-height: 100vh;
+}
+
+/* 顶部问候 */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20rpx 0 40rpx;
+}
+
+.greeting {
+  display: flex;
+  align-items: baseline;
+}
+
+.hi {
+  font-size: 32rpx;
+  color: #666;
+}
+
+.name {
+  font-size: 36rpx;
+  color: #1a1a1a;
+  font-weight: 600;
+  margin-left: 8rpx;
+}
+
+.avatar {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+}
+
+/* 核心入口：AI助手 */
+.chat-entry {
+  display: flex;
+  align-items: center;
+  background: #fff;
+  border-radius: 24rpx;
+  padding: 32rpx;
+  margin-bottom: 32rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.05);
+}
+
+.chat-icon {
+  width: 96rpx;
+  height: 96rpx;
+  background: linear-gradient(135deg, #4CAF50, #2E7D32);
+  border-radius: 24rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.chat-icon image {
+  width: 48rpx;
+  height: 48rpx;
+}
+
+.chat-info {
+  flex: 1;
+  margin-left: 24rpx;
+}
+
+.chat-title {
+  font-size: 32rpx;
+  color: #1a1a1a;
+  font-weight: 600;
+}
+
+.chat-desc {
+  font-size: 24rpx;
+  color: #888;
+  margin-top: 8rpx;
+}
+
+.chat-arrow {
+  width: 48rpx;
+  height: 48rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.arrow {
+  font-size: 48rpx;
+  color: #ccc;
+}
+
+/* 区块标题 */
+.section {
+  margin-bottom: 32rpx;
+}
+
+.section-title {
+  font-size: 28rpx;
+  color: #666;
+  margin-bottom: 20rpx;
+}
+
+/* 今日概览 */
+.stats-row {
+  display: flex;
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 24rpx 0;
+}
+
+.stat-item {
+  flex: 1;
+  text-align: center;
+}
+
+.stat-num {
+  font-size: 48rpx;
+  color: #1a1a1a;
+  font-weight: 700;
+}
+
+.stat-label {
+  font-size: 24rpx;
+  color: #888;
+  margin-top: 8rpx;
+}
+
+/* 快捷功能 */
+.quick-grid {
+  display: flex;
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 24rpx;
+}
+
+.quick-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.quick-icon {
+  width: 64rpx;
+  height: 64rpx;
+  margin-bottom: 12rpx;
+}
+
+.quick-name {
+  font-size: 26rpx;
+  color: #1a1a1a;
+}
+
+/* 项目列表 */
+.project-list {
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 16rpx;
+}
+
+.project-item {
+  padding: 20rpx;
+  border-bottom: 1rpx solid #eee;
+}
+
+.project-item:last-child {
+  border-bottom: none;
+}
+
+.project-name {
+  font-size: 30rpx;
+  color: #1a1a1a;
+}
+
+.project-info {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 12rpx;
+}
+
+.project-customer {
+  font-size: 24rpx;
+  color: #888;
+}
+
+.project-status {
+  font-size: 24rpx;
+  color: #4CAF50;
+}
+
+.progress-bar {
+  height: 8rpx;
+  background: #eee;
+  border-radius: 4rpx;
+  margin-top: 16rpx;
+}
+
+.progress-fill {
+  height: 100%;
+  background: #4CAF50;
+  border-radius: 4rpx;
+}
+
+.empty-tip {
+  text-align: center;
+  padding: 40rpx;
+  color: #888;
+  font-size: 26rpx;
+}
+
+/* 底部悬浮按钮 */
+.float-btn {
+  position: fixed;
+  right: 40rpx;
+  bottom: 80rpx;
+  width: 112rpx;
+  height: 112rpx;
+  background: linear-gradient(135deg, #4CAF50, #2E7D32);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8rpx 24rpx rgba(76, 175, 80, 0.4);
+}
+
+.float-icon {
+  width: 56rpx;
+  height: 56rpx;
+}

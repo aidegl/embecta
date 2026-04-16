@@ -1,0 +1,19 @@
+<!--pages/project/project.wxml-->
+<view class="container">
+  <!-- 项目列表 -->
+  <view class="project-list">
+    <view class="project-item" wx:for="{{projects}}" wx:key="id">
+      <view class="project-header">
+        <text class="project-name">{{item.name}}</text>
+        <text class="project-amount">¥{{item.amount}}</text>
+      </view>
+      <text class="project-customer">{{item.customer}}</text>
+      <view class="project-footer">
+        <text class="project-status">{{item.status}}</text>
+        <view class="progress-bar">
+          <view class="progress-fill" style="width: {{item.progress}}%"></view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

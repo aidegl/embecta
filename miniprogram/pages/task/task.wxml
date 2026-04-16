@@ -1,0 +1,23 @@
+<!--pages/task/task.wxml-->
+<view class="container">
+  <!-- 状态筛选 -->
+  <view class="tabs">
+    <view class="tab {{activeTab === 'all' ? 'active' : ''}}" bindtap="changeTab" data-tab="all">全部</view>
+    <view class="tab {{activeTab === 'pending' ? 'active' : ''}}" bindtap="changeTab" data-tab="pending">待办</view>
+    <view class="tab {{activeTab === 'done' ? 'active' : ''}}" bindtap="changeTab" data-tab="done">已完成</view>
+  </view>
+
+  <!-- 任务列表 -->
+  <view class="task-list">
+    <view class="task-item" wx:for="{{tasks}}" wx:key="id">
+      <view class="task-icon"></view>
+      <view class="task-info">
+        <text class="task-title">{{item.title}}</text>
+        <text class="task-meta">{{item.customer}} · {{item.dueDate}}</text>
+      </view>
+      <view class="task-progress">
+        <text class="progress-num">{{item.progress}}%</text>
+      </view>
+    </view>
+  </view>
+</view>

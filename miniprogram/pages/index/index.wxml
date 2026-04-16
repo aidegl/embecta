@@ -1,0 +1,94 @@
+<!--pages/index/index.wxml-->
+<!--首页：简洁工作台，突出聊天入口-->
+
+<view class="container">
+  <!-- 顶部问候 -->
+  <view class="header">
+    <view class="greeting">
+      <text class="hi">Hi, </text>
+      <text class="name">{{userInfo.nickname || '销售'}}</text>
+    </view>
+    <image class="avatar" src="{{userInfo.avatar || '/images/default-avatar.png'}}" mode="aspectFill" />
+  </view>
+
+  <!-- 核心入口：AI助手聊天 -->
+  <view class="chat-entry" bindtap="goToChat">
+    <view class="chat-icon">
+      <image src="/images/chat-icon.png" mode="aspectFit" />
+    </view>
+    <view class="chat-info">
+      <text class="chat-title">AI 销售助手</text>
+      <text class="chat-desc">语音转文字 · 智能话术 · 复盘分析</text>
+    </view>
+    <view class="chat-arrow">
+      <text class="arrow">›</text>
+    </view>
+  </view>
+
+  <!-- 今日概览（简洁） -->
+  <view class="section">
+    <text class="section-title">今日概览</text>
+    <view class="stats-row">
+      <view class="stat-item">
+        <text class="stat-num">{{stats.tasks}}</text>
+        <text class="stat-label">待办任务</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-num">{{stats.projects}}</text>
+        <text class="stat-label">跟进项目</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-num">{{stats.visits}}</text>
+        <text class="stat-label">今日拜访</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 快捷功能（精简） -->
+  <view class="section">
+    <text class="section-title">快捷功能</text>
+    <view class="quick-grid">
+      <view class="quick-item" bindtap="goToTask">
+        <image src="/images/task-icon.png" class="quick-icon" />
+        <text class="quick-name">任务</text>
+      </view>
+      <view class="quick-item" bindtap="goToProject">
+        <image src="/images/project-icon.png" class="quick-icon" />
+        <text class="quick-name">项目</text>
+      </view>
+      <view class="quick-item" bindtap="goToScript">
+        <image src="/images/script-icon.png" class="quick-icon" />
+        <text class="quick-name">话术</text>
+      </view>
+      <view class="quick-item" bindtap="goToStats">
+        <image src="/images/stats-icon.png" class="quick-icon" />
+        <text class="quick-name">统计</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 进行中的项目（精简列表） -->
+  <view class="section">
+    <text class="section-title">进行中的项目</text>
+    <view class="project-list">
+      <view class="project-item" wx:for="{{projects}}" wx:key="id" bindtap="goProjectDetail" data-id="{{item.id}}">
+        <view class="project-name">{{item.name}}</view>
+        <view class="project-info">
+          <text class="project-customer">{{item.customer}}</text>
+          <text class="project-status">{{item.status}}</text>
+        </view>
+        <view class="progress-bar">
+          <view class="progress-fill" style="width: {{item.progress}}%"></view>
+        </view>
+      </view>
+    </view>
+    <view class="empty-tip" wx:if="{{!projects.length}}">
+      <text>暂无进行中的项目</text>
+    </view>
+  </view>
+</view>
+
+<!-- 底部悬浮聊天按钮 -->
+<view class="float-btn" bindtap="goToChat">
+  <image src="/images/voice-btn.png" class="float-icon" />
+</view>
